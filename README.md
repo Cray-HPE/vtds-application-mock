@@ -40,20 +40,8 @@ No settings are read from it.
 The layer requires Python 3.10 or later. Select it as the Application
 Layer in your vTDS core configuration.
 
-From PyPI:
-
-```yaml
-core:
-  layers:
-    application:
-      package: vtds-application-mock
-      module: vtds_application_mock
-      source_type: pypi
-      metadata:
-        version: null    # null means the latest release
-```
-
-From GitHub:
+This layer is not currently published on PyPI (see Known Issues), so
+select it from GitHub:
 
 ```yaml
 core:
@@ -66,3 +54,17 @@ core:
         url: "git@github.com:Cray-HPE/vtds-application-mock.git"
         version: null    # null means the main branch
 ```
+
+## Known Issues
+
+- **Not published on PyPI.** This layer is meant to be on PyPI like the
+  other mock layers, but the release workflow (`build.yml`, triggered
+  by `v*.*.*` tags) fails at the publish step with
+  `invalid-publisher: valid token, but no corresponding publisher`
+  (for example the run for tag `v0.0.5`). The `vtds-application-mock`
+  project has no PyPI trusted publisher configured. To fix it, add a
+  (pending) trusted publisher on PyPI for owner `Cray-HPE`, repository
+  `vtds-application-mock`, workflow `build.yml` and environment `pypi`,
+  then re-run the failed workflow or push a new release tag. No code
+  change is needed. Once published, use `source_type: pypi` with
+  `metadata.version: null`.
